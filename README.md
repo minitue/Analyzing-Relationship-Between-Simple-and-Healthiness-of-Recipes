@@ -1,3 +1,6 @@
+---
+title: Introduction
+---
 # Data
 This dataset contains different recipes and their respective ratings, which has been scraped from food.com. Each recipe includes information such as the name, ingredients, nutritional facts, steps, ratings, and how long it takes to make it in minutes, amongst other features. There are **234,429 rows** at the rating/reviews level (each row is a rating/review) and **17 columns** total, however not all of them are relevant. Only the columns `minutes`, `n_steps`, `minutes`, and `rating` are important to us for analysis.
 
