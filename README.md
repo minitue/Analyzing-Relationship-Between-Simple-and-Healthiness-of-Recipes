@@ -7,6 +7,7 @@ This dataset contains different recipes and their respective ratings, which has 
 # Data Cleaning
 I decided to keep most of the columns in the main database because it will be needed later for predictions and model selection. The ones that were removed were long texts that were not necessary for analysis. They will be in the  Two new columns were added, which were `avg_rating`, which gives the average rating for one recipe, and `rating_missing`, which is a boolean that tells us whether or not that specific rating was not given an integer rating but rather a descriptive review instead.
 <div style="overflow-x: auto; max-width: 100%;">
+
 | name                                 |     id |   minutes |   contributor_id | submitted   | nutrition                                    |   n_steps |   n_ingredients |          user_id | date       |   rating |   avg_rating | rating_missing   |
 |:-------------------------------------|-------:|----------:|-----------------:|:------------|:---------------------------------------------|----------:|----------------:|-----------------:|:-----------|---------:|-------------:|:-----------------|
 | 1 brownies in the world    best ever | 333281 |        40 |           985201 | 2008-10-27  | [138.4, 10.0, 50.0, 3.0, 3.0, 19.0, 6.0]     |        10 |               9 | 386585           | 2008-11-19 |        4 |            4 | False            |
@@ -14,6 +15,7 @@ I decided to keep most of the columns in the main database because it will be ne
 | 412 broccoli casserole               | 306168 |        40 |            50969 | 2008-05-30  | [194.8, 20.0, 6.0, 32.0, 22.0, 36.0, 3.0]    |         6 |               9 |  29782           | 2008-12-31 |        5 |            5 | False            |
 | 412 broccoli casserole               | 306168 |        40 |            50969 | 2008-05-30  | [194.8, 20.0, 6.0, 32.0, 22.0, 36.0, 3.0]    |         6 |               9 |      1.19628e+06 | 2009-04-13 |        5 |            5 | False            |
 | 412 broccoli casserole               | 306168 |        40 |            50969 | 2008-05-30  | [194.8, 20.0, 6.0, 32.0, 22.0, 36.0, 3.0]    |         6 |               9 | 768828           | 2013-08-02 |        5 |            5 | False            |
+
 </div>
 
 # Exploratory Data Analysis
