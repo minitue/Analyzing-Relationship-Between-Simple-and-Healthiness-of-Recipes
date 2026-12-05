@@ -6,7 +6,7 @@ This dataset contains different recipes and their respective ratings, which has 
 
 # Data Cleaning
 I decided to keep most of the columns in the main database because it will be needed later for predictions and model selection. The ones that were removed were long texts that were not necessary for analysis. They will be in the  Two new columns were added, which were `avg_rating`, which gives the average rating for one recipe, and `rating_missing`, which is a boolean that tells us whether or not that specific rating was not given an integer rating but rather a descriptive review instead.
-<div style="overflow-x: auto; max-width: 100%;">
+<div style="overflow-x: auto; max-width: 100%;" markdown="1">
 
 | name                                 |     id |   minutes |   contributor_id | submitted   | nutrition                                    |   n_steps |   n_ingredients |          user_id | date       |   rating |   avg_rating | rating_missing   |
 |:-------------------------------------|-------:|----------:|-----------------:|:------------|:---------------------------------------------|----------:|----------------:|-----------------:|:-----------|---------:|-------------:|:-----------------|
