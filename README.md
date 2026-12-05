@@ -1,1 +1,45 @@
-title: Get Boomed On
+# Introduction
+# Data
+This dataset contains different recipes and their respective ratings, which has been scraped from food.com. Each recipe includes information such as the name, ingredients, nutritional facts, steps, ratings, and how long it takes to make it in minutes, amongst other features. There are **234,429 rows** at the rating/reviews level (each row is a rating/review) and **17 columns** total, however not all of them are relevant. Only the columns `minutes`, `n_steps`, `minutes`, and `rating` are important to us for analysis.
+
+# Question
+**Do recipes with higher ratings tend to be more simple (less ingredients, less time to make)?** Answering this question gives many different implications. For consumers, it helps us understand what we look for in recipes that may not be apparent. Some find satisfaction in finishing up a complicated recipe while others are content with quick, convenient meals. For recipe makers, this answer helps them determine how to frame their recipes for maximize customer satisfaction. Maybe they will find ways to simplify recipes that have never been done before, optimizing how to get the best flavors even when recipes are simple. Maybe it will encourage others to try different cuisines that they normally would not have tried if recipes were simpler. Point is, this question provides understanding of human actions, more than just the simple question itself.
+
+# Data Cleaning
+I decided to keep most of the columns in the main database because it will be needed later for predictions and model selection. The ones that were removed were long texts that were not necessary for analysis. They will be in the  Two new columns were added, which were `avg_rating`, which gives the average rating for one recipe, and `rating_missing`, which is a boolean that tells us whether or not that specific rating was not given an integer rating but rather a descriptive review instead.
+
+| name                                 |     id |   minutes |   contributor_id | submitted   | nutrition                                    |   n_steps |   n_ingredients |          user_id | date       |   rating |   avg_rating | rating_missing   |
+|:-------------------------------------|-------:|----------:|-----------------:|:------------|:---------------------------------------------|----------:|----------------:|-----------------:|:-----------|---------:|-------------:|:-----------------|
+| 1 brownies in the world    best ever | 333281 |        40 |           985201 | 2008-10-27  | [138.4, 10.0, 50.0, 3.0, 3.0, 19.0, 6.0]     |        10 |               9 | 386585           | 2008-11-19 |        4 |            4 | False            |
+| 1 in canada chocolate chip cookies   | 453467 |        45 |          1848091 | 2011-04-11  | [595.1, 46.0, 211.0, 22.0, 13.0, 51.0, 26.0] |        12 |              11 | 424680           | 2012-01-26 |        5 |            5 | False            |
+| 412 broccoli casserole               | 306168 |        40 |            50969 | 2008-05-30  | [194.8, 20.0, 6.0, 32.0, 22.0, 36.0, 3.0]    |         6 |               9 |  29782           | 2008-12-31 |        5 |            5 | False            |
+| 412 broccoli casserole               | 306168 |        40 |            50969 | 2008-05-30  | [194.8, 20.0, 6.0, 32.0, 22.0, 36.0, 3.0]    |         6 |               9 |      1.19628e+06 | 2009-04-13 |        5 |            5 | False            |
+| 412 broccoli casserole               | 306168 |        40 |            50969 | 2008-05-30  | [194.8, 20.0, 6.0, 32.0, 22.0, 36.0, 3.0]    |         6 |               9 | 768828           | 2013-08-02 |        5 |            5 | False            |
+
+# Exploratory Data Analysis
+These two histograms show the general shape of these two features. To make the Distribution of Prep Time more readable, I decided to limit it to 30 minutes or less, removing outliers that would have made it impossible to interpret. The data is quite right skewed, meaning the majority of recipes will have a low preparation time.
+
+<iframe
+  src="assets/minutes-histogram.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
+The histogram of the number of steps is also right skewed, meaning there are few recipes that are actually higher than 40 minutes. Both of these combined means that recipes tend to lean to the more simple side.
+
+<iframe
+  src="assets/n-steps-histogram.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
+For the bivariate analysis, I thought a heatmap would have been interesting to show. As seen below, it is clear that there is a concentrated area where high ratings and low number of ingredients meet. The majority of recipes are seen in this area, so there seems to be some relationship between these two variables.
+
+<iframe
+  src="assets/ingredients-vs-rating.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
