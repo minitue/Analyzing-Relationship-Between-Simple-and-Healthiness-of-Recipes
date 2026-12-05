@@ -159,4 +159,31 @@ param_grid = {'select__threshold': ['median', 'mean'],
 final_model = GridSearchCV(pipe, param_grid, cv=5, scoring='neg_root_mean_squared_error', n_jobs=-1)
 final_model.fit(X_train, y_train)
 ````
-In the final model, I decided to use Random Forest Regressor to select my predictors. I chose to use 3 predictors that determined how simple a recipe is. 
+In the final model, I decided to use Random Forest Regressor to select my predictors. I chose to use 3 predictors that determines the simplicity of a recipe: number of ingredients, prep time, and number of steps. These are all quantitative variables. Since the baseline model did not predict that well, I realized that part of the reason might be the minutes being transformed to a ordinal variable (long or short). After running the model seen above, these are the statistics of it.
+
+Selected features: ['minutes', 'n_steps']
+Best params: {'rf__max_depth': 5, 'rf__min_samples_leaf': 20, 'select__threshold': 'median'}
+CV RMSE:    0.6423501712281785
+Test RMSE:  0.6304911592537961
+Test R²:    0.002736585070751363
+Mean-only test RMSE: 0.6314027688192817
+
+The model chose `minutes` and `n_steps` as the better predictor of the three. This means that `n_ingredients` actually did not contribute much to lowering the MSE. For the hyperparameters, the maximum depth is 5 and minimum sample leaf is 20. This sets limits to how small or big the tree should be. With a tree depth of 5, it prevents the tree from being too large and overfitting. A minimum sample leaf of 20 tells the tree that it needs at least 20 data points in order to settle on a leaf. This also prevents overfitting because a tree cannot grow so large that every leaf contains only one data point. That type of tree will do very well on the training data (fitting it perfectly) but terribly on unseen data.
+
+The test RMSE and CV RMSE ended up being very similar to the baseline model and the mean-only model that predicts the mean for everything. This tells us two things. One, this means much of the data is concentrated around the mean and two, these features are not good at predicting rating. This can mean that the rating of a recipe has no relationship with its simplicity. Even on the heatmap seen earlier, it just seems that most recipes just have a short number of ingredients and higher ratings, not that one is correlated with another.
+
+# Fairness Analysis
+
+I decided to do this analysis on minutes, splitting the data by its median to determine which recipes are slow and which recipes are quick.
+Null: The model is fair, meaning that slow and quick recipes are the smae (there is no difference in its population)
+Alternative: The model is not fair and the model RMSE for slow recipes is higher than its RMSE for quick recipes. RMSE(slow) - RMSE(quick) > 0.
+
+After permutation testing, the observed value is around 0.0024 and the p-value is 0.459 which is higher than 0.05. As seen from the results and the graph down below, I fail to reject the null hypothesis. There are not significant statistical evidence in the final model that shows that there is higher error on slow recipes than quick recipes.
+
+<iframe
+  src="assets/fairness-permutation.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
